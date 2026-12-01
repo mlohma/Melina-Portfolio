@@ -11,21 +11,26 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mlohma.github.io/mywebsite/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Melina Moh","jobTitle":"IT Student",
- "alumniOf":"York University","url":"https://mlohma.github.io/mywebsite/",
- "sameAs":["https://github.com/mlohma"]}
+{"@context":"https://schema.org","@type":"Person","name":"Melina Moh","jobTitle":"IT Student","alumniOf":"York University","url":"https://mlohma.github.io/mywebsite/","sameAs":["https://github.com/mlohma","https://www.linkedin.com/in/melina-m-b91197445/"]}
+</script>
+<script>
+(function(){var r=document.documentElement,m=null;try{m=sessionStorage.getItem('mode')}catch(e){}
+if(m){r.setAttribute('data-mode',m)}else{r.setAttribute('data-mode','full');r.classList.add('choosing')}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f4f6;--surface:#fff;--ink:#111318;--muted:#555b66;--line:#d3d6dc;--accent:#2a2e36;--glow:rgba(0,0,0,.06)}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#07080a;--surface:#101216;--ink:#e9ecf1;--muted:#9aa0a9;--line:#262a31;--accent:#c9cdd4;--glow:rgba(201,205,212,.08)}}
+:root{color-scheme:light;--bg:#f3f4f6;--surface:#fff;--ink:#111318;--muted:#555b66;--line:#d3d6dc;--accent:#2a2e36;--glow:rgba(0,0,0,.06);--veil:rgba(243,244,246,.97)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#07080a;--surface:#101216;--ink:#e9ecf1;--muted:#9aa0a9;--line:#262a31;--accent:#c9cdd4;--glow:rgba(201,205,212,.08);--veil:rgba(7,8,10,.97)}}
 html{scroll-behavior:smooth}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
 a{color:inherit}.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.9rem;color:var(--muted)}
-nav .links{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+button{font:inherit;color:inherit}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;font-size:.9rem;color:var(--muted)}
+nav .links{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;align-items:center}nav a{text-decoration:none}nav a:hover,nav a.on{color:var(--ink)}
+nav a.on{border-bottom:1px solid var(--accent)}
+.switch{background:none;border:1px solid var(--line);padding:4px 10px;cursor:pointer;color:var(--muted);font-size:.8rem}.switch:hover{color:var(--ink);border-color:var(--accent)}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:50px 0 70px;border-bottom:1px solid var(--line)}
 .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;color:var(--muted)}
 h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:.3em 0 .25em;font-weight:700;letter-spacing:-.02em}
@@ -33,7 +38,10 @@ h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:.3em 0 .25em;font-
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .btn{padding:11px 20px;border:1px solid var(--accent);border-radius:2px;text-decoration:none;font-weight:500;font-size:.95rem}
 .btn.fill{background:var(--accent);color:var(--bg)}.btn:hover{box-shadow:0 0 0 3px var(--glow)}
-.sigil{width:100%;max-width:360px;justify-self:center;color:var(--accent)}
+.portrait{position:relative;width:100%;max-width:360px;justify-self:center;color:var(--accent)}
+.sigil{display:block;width:100%}
+.portrait img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58%;aspect-ratio:4/5;object-fit:cover;background:var(--surface);clip-path:polygon(0 7%,7% 0,93% 0,100% 7%,100% 93%,93% 100%,7% 100%,0 93%)}
+.portrait:has(img) .sigil{opacity:.55}
 .sigil .spin{transform-origin:200px 200px;animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.sigil .spin{animation:none}}
 section{padding:64px 0;border-bottom:1px solid var(--line)}
@@ -41,10 +49,12 @@ h2{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mut
 h2::before{content:"◆ ";color:var(--accent)}
 .about p{font-size:1.1rem;max-width:44rem;margin:0 0 1em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);padding:20px;border-radius:2px;position:relative}
+.card{background:var(--surface);border:1px solid var(--line);padding:20px;border-radius:2px;position:relative;text-align:left;display:block;width:100%}
 .card::after{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:2px solid var(--accent);border-left:2px solid var(--accent)}
 .card h3{margin:0 0 4px;font-size:1.05rem}.card .sub{color:var(--muted);font-size:.9rem}
 .card a.dl{display:inline-block;margin:12px 14px 0 0;font-size:.88rem;font-weight:500}
+button.cert{cursor:pointer}button.cert:hover,button.cert:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow);outline:none}
+.view-hint{display:block;margin-top:12px;font-size:.8rem;color:var(--accent);font-weight:500}
 .tag{display:inline-block;margin-top:12px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:2px 8px;color:var(--muted)}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}.skills h3{font-size:.95rem;margin:0 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);background:var(--surface);padding:4px 11px;font-size:.88rem}
@@ -53,21 +63,76 @@ h2::before{content:"◆ ";color:var(--accent)}
 .tl h3{margin:0;font-size:1.02rem}.tl .when{color:var(--muted);font-size:.85rem}.tl p{margin:6px 0 0;color:var(--muted);max-width:42rem}
 .contact p{font-size:1.1rem;max-width:36rem;color:var(--muted)}
 footer{padding:30px 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}.sigil{max-width:240px;order:-1}}
+
+/* section-by-section mode */
+.menu,.backlink{display:none}
+html[data-mode="pages"] [data-page]:not(.on){display:none}
+html[data-mode="pages"] .menu{display:block;grid-column:1/-1;margin-top:10px}
+html[data-mode="pages"] .backlink{display:inline-block;margin-top:30px;color:var(--muted);text-decoration:none;font-size:.9rem}
+html[data-mode="pages"] .backlink:hover{color:var(--ink)}
+html[data-mode="pages"] section{border-bottom:0;min-height:50vh}
+.menu .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.menu a.card{text-decoration:none;padding:16px}.menu a.card:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.menu .card h3{font-size:.98rem;margin:0}.menu .card .sub{font-size:.8rem}
+
+/* entry chooser */
+.chooser{display:none;position:fixed;inset:0;z-index:50;background:var(--veil);align-items:center;justify-content:center;padding:22px;overflow:auto}
+.choosing .chooser{display:flex}.choosing body{overflow:hidden}
+.chooser .inner{max-width:760px;width:100%;text-align:center}
+.chooser h2{margin-bottom:8px}.chooser h2::before{content:""}
+.chooser .name{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.chooser p.s{color:var(--muted);margin:0 0 28px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt{cursor:pointer;padding:26px 20px;background:var(--surface);border:1px solid var(--line);position:relative}
+.opt::after{content:"";position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid var(--accent);border-left:2px solid var(--accent)}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow);outline:none}
+.opt .ic{font-size:1.6rem;color:var(--accent);display:block;margin-bottom:8px}
+.opt strong{display:block;font-size:1.1rem}.opt span.d{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+
+/* certificate viewer */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal[hidden]{display:none}
+.modal .box{background:var(--surface);border:1px solid var(--line);width:min(960px,100%);height:min(88vh,100%);display:flex;flex-direction:column}
+.modal .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.modal .bar .act{display:flex;gap:14px;align-items:center;font-size:.88rem}
+.modal .bar button{background:var(--accent);color:var(--bg);border:0;padding:6px 14px;cursor:pointer;font-weight:500}
+.modal .view{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;background:var(--bg);min-height:0}
+.modal .view img{max-width:100%;max-height:100%;object-fit:contain}.modal .view iframe{width:100%;height:100%;border:0}
+.modal .miss{padding:30px;text-align:center;color:var(--muted);max-width:30rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}.portrait{max-width:260px;order:-1}.opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav><strong>M.M.</strong><div class="links"><a href="#about">About</a><a href="#certs">Certifications</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#path">Path</a><a href="#contact">Contact</a></div></nav>
 
-  <header class="hero">
+<div class="chooser" role="dialog" aria-modal="true" aria-labelledby="ct">
+  <div class="inner">
+    <h2>Welcome</h2>
+    <p class="name" id="ct">Melina Moh</p>
+    <p class="s">How would you like to browse my portfolio?</p>
+    <div class="opts">
+      <button class="opt" data-choose="full"><span class="ic">▤</span><strong>Full page</strong><span class="d">Scroll through everything on one page</span></button>
+      <button class="opt" data-choose="pages"><span class="ic">◆</span><strong>Explore by section</strong><span class="d">Click a section and go straight to it</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav>
+    <strong>M.M.</strong>
+    <div class="links" id="links">
+      <a href="#home" data-link="home">Home</a><a href="#about" data-link="about">About</a><a href="#certs" data-link="certs">Certifications</a><a href="#skills" data-link="skills">Skills</a><a href="#projects" data-link="projects">Projects</a><a href="#path" data-link="path">Path</a><a href="#contact" data-link="contact">Contact</a>
+      <button class="switch" id="switch" type="button">Switch view</button>
+    </div>
+  </nav>
+
+  <header class="hero on" id="home" data-page="home">
     <div>
       <div class="eyebrow">IT Student · York University</div>
       <h1>Melina Moh</h1>
       <p class="lead">Networking, Linux and IT support. CCNA and Network+ certified, with hands-on Java projects and real customer-facing experience.</p>
-      <div class="btns"><a class="btn fill" href="mailto:mlohmamia@gmail.com">Email me</a><a class="btn" href="https://github.com/mlohma">GitHub</a></div>
+      <div class="btns"><a class="btn fill" href="mailto:mlohmamia@gmail.com">Email me</a><a class="btn" href="https://github.com/mlohma">GitHub</a><a class="btn" href="https://www.linkedin.com/in/melina-m-b91197445/">LinkedIn</a></div>
     </div>
-    <svg class="sigil" viewBox="0 0 400 400" role="img" aria-label="Decorative sigil of connected nodes">
+    <div class="portrait"><svg class="sigil" viewBox="0 0 400 400" role="img" aria-label="Decorative sigil of connected nodes">
       <g fill="none" stroke="currentColor" stroke-width="1.2">
         <circle cx="200" cy="200" r="150" opacity=".5"/><circle cx="200" cy="200" r="120" stroke-dasharray="3 8" opacity=".7"/>
         <g class="spin"><path d="M200 80 L304 260 L96 260 Z" opacity=".8"/><path d="M200 320 L96 140 L304 140 Z" opacity=".8"/>
@@ -80,27 +145,39 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
         <path d="M130 330 C160 310 180 290 190 260 C165 275 145 295 130 330Z M270 330 C240 310 220 290 210 260 C235 275 255 295 270 330Z" opacity=".6"/></g>
       <path d="M200 160 L206 200 L200 240 L194 200 Z" fill="var(--bg)"/>
     </svg>
+    <img src="photo.jpg" alt="Portrait of Melina Moh" width="400" height="500" onerror="this.remove()">
+    </div>
+    <nav class="menu" aria-label="Sections"><div class="grid">
+      <a class="card" href="#about"><h3>About</h3><div class="sub">Who I am</div></a>
+      <a class="card" href="#certs"><h3>Certifications</h3><div class="sub">View the originals</div></a>
+      <a class="card" href="#skills"><h3>Skills</h3><div class="sub">What I work with</div></a>
+      <a class="card" href="#projects"><h3>Projects</h3><div class="sub">Java and labs</div></a>
+      <a class="card" href="#path"><h3>Path</h3><div class="sub">Education and work</div></a>
+      <a class="card" href="#contact"><h3>Contact</h3><div class="sub">Get in touch</div></a>
+    </div></nav>
   </header>
 
-  <section id="about" class="about">
+  <section id="about" class="about" data-page="about">
     <h2>About</h2>
     <p>I’m Melina Moh, an IT student at York University with a strong interest in networking and system fundamentals. I hold Cisco CCNA and CompTIA Network+ certifications and recently completed a Linux administration bootcamp.</p>
     <p>I’ve also worked in fast-paced retail and café roles, where I learned to stay accurate under pressure, solve POS and transaction problems quickly, train new team members, and explain things clearly to non-technical people. I bring the same habits to troubleshooting and technical work.</p>
     <p>I’m looking for an internship, co-op or entry-level role in IT support, network support or systems administration in the Greater Toronto Area.</p>
+    <a class="backlink" href="#home">← Back to menu</a>
   </section>
 
-  <section id="certs">
+  <section id="certs" data-page="certs">
     <h2>Certifications</h2>
     <div class="grid">
-      <div class="card"><h3>CCNA 200-301</h3><div class="sub">Tehran Institute of Technology · 2024</div><span class="tag">Networking</span></div>
-      <div class="card"><h3>CompTIA Network+</h3><div class="sub">Tehran Institute of Technology · 2024</div><span class="tag">Networking</span></div>
-      <div class="card"><h3>Linux Administration Bootcamp</h3><div class="sub">Beginner to Advanced · Certificate of Completion</div><span class="tag">Systems</span></div>
-      <div class="card"><h3>ICDL Level 1</h3><div class="sub">Tehran Institute of Technology · 2021</div><span class="tag">Foundations</span></div>
-      <div class="card"><h3>ICDL Level 2</h3><div class="sub">Tehran Institute of Technology · 2021</div><span class="tag">Foundations</span></div>
+      <button class="card cert" type="button" data-cert="ccna" data-title="CCNA 200-301"><h3>CCNA 200-301</h3><div class="sub">Tehran Institute of Technology · 2024</div><span class="tag">Networking</span><span class="view-hint">View certificate →</span></button>
+      <button class="card cert" type="button" data-cert="network" data-title="CompTIA Network+"><h3>CompTIA Network+</h3><div class="sub">Tehran Institute of Technology · 2024</div><span class="tag">Networking</span><span class="view-hint">View certificate →</span></button>
+      <button class="card cert" type="button" data-cert="linux" data-title="Linux Administration Bootcamp"><h3>Linux Administration Bootcamp</h3><div class="sub">Beginner to Advanced · Certificate of Completion</div><span class="tag">Systems</span><span class="view-hint">View certificate →</span></button>
+      <button class="card cert" type="button" data-cert="icdl1" data-title="ICDL Level 1"><h3>ICDL Level 1</h3><div class="sub">Tehran Institute of Technology · 2021</div><span class="tag">Foundations</span><span class="view-hint">View certificate →</span></button>
+      <button class="card cert" type="button" data-cert="icdl2" data-title="ICDL Level 2"><h3>ICDL Level 2</h3><div class="sub">Tehran Institute of Technology · 2021</div><span class="tag">Foundations</span><span class="view-hint">View certificate →</span></button>
     </div>
+    <a class="backlink" href="#home">← Back to menu</a>
   </section>
 
-  <section id="skills">
+  <section id="skills" data-page="skills">
     <h2>Skills</h2>
     <div class="skills">
       <div><h3>Networking</h3><div class="chips"><span>Routing &amp; Switching</span><span>VLANs</span><span>Subnetting</span><span>TCP/IP</span><span>Troubleshooting</span><span>Cisco Packet Tracer</span></div></div>
@@ -108,9 +185,10 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
       <div><h3>Development</h3><div class="chips"><span>Java</span><span>Object-oriented programming</span><span>Arrays &amp; loops</span><span>Input handling</span></div></div>
       <div><h3>Professional</h3><div class="chips"><span>Technical troubleshooting</span><span>Staff training</span><span>Customer support</span><span>Teamwork</span></div></div>
     </div>
+    <a class="backlink" href="#home">← Back to menu</a>
   </section>
 
-  <section id="projects">
+  <section id="projects" data-page="projects">
     <h2>Projects</h2>
     <div class="grid">
       <div class="card"><h3>Chessboard: Queen Placement</h3><div class="sub">A Java program that builds a 10×10 board with a 2D array. The user enters a column for each row and a Q is placed on valid input. Practices multidimensional arrays, input handling and nested loops.</div><a class="dl" href="chessboard.pdf">Download PDF</a><br><span class="tag">Java</span></div>
@@ -118,9 +196,10 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
       <div class="card"><h3>Bank Customers &amp; Balances</h3><div class="sub">A Java program that stores customer names and balances and applies a 15% increase to each account. Practices arrays/lists, loops and percentage calculations.</div><a class="dl" href="driverbank.pdf">Bank file</a><a class="dl" href="customer.pdf">Customer file</a><br><span class="tag">Java</span></div>
       <div class="card"><h3>Networking Labs</h3><div class="sub">Cisco Packet Tracer labs on VLANs, inter-VLAN routing, DHCP and ACLs, with documented IP plans.</div><span class="tag">Coming soon</span></div>
     </div>
+    <a class="backlink" href="#home">← Back to menu</a>
   </section>
 
-  <section id="path">
+  <section id="path" data-page="path">
     <h2>Education &amp; Experience</h2>
     <div class="tl">
       <div class="item"><h3>Bachelor of Information Technology · York University</h3><div class="when">Sep 2025 – Present</div><p>Coursework: IT foundations, object-oriented programming, analytical programming, applied statistics. Now taking Data Communications and Networks, Database Systems Design, Data Structures, and Systems Analysis and Design.</p></div>
@@ -128,15 +207,79 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
       <div class="item"><h3>Sales Associate · Laline</h3><div class="when">Kitchener · Nov 2024 – Aug 2025</div><p>Processed $2,000+ in daily transactions with a high level of accuracy and improved inventory flow.</p></div>
       <div class="item"><h3>Lead Cashier / Café Assistant · Wonka Café</h3><div class="when">Karaj, Iran · May 2023 – Jul 2024</div><p>Led the team through peak hours and trained new employees on POS systems and service protocols.</p></div>
     </div>
+    <a class="backlink" href="#home">← Back to menu</a>
   </section>
 
-  <section id="contact" class="contact" style="border-bottom:0">
+  <section id="contact" class="contact" data-page="contact" style="border-bottom:0">
     <h2>Contact</h2>
     <p>Open to internships, co-ops and entry-level roles in IT support, networking and systems administration.</p>
-    <div class="btns"><a class="btn fill" href="mailto:mlohmamia@gmail.com">mlohmamia@gmail.com</a><a class="btn" href="https://github.com/mlohma">github.com/mlohma</a></div>
+    <div class="btns"><a class="btn fill" href="mailto:mlohmamia@gmail.com">mlohmamia@gmail.com</a><a class="btn" href="https://github.com/mlohma">GitHub</a><a class="btn" href="https://www.linkedin.com/in/melina-m-b91197445/">LinkedIn</a></div>
+    <a class="backlink" href="#home">← Back to menu</a>
   </section>
 
   <footer>© 2026 Melina Moh</footer>
 </div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <div class="bar"><strong id="mt"></strong><span class="act"><a id="mopen" href="#" target="_blank" rel="noopener">Open in new tab</a><button type="button" id="mclose">Close</button></span></div>
+    <div class="view" id="mv"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* Certificate files: put them in a "certs" folder in the repo. Change a file name here if yours is different. */
+  var CERTS = {
+    ccna:    'certs/ccna.pdf',
+    network: 'certs/network-plus.pdf',
+    linux:   'certs/linux.pdf',
+    icdl1:   'certs/icdl-1.pdf',
+    icdl2:   'certs/icdl-2.pdf'
+  };
+  var root = document.documentElement;
+  var PAGES = ['home','about','certs','skills','projects','path','contact'];
+
+  function current(){ var h=(location.hash||'').slice(1); return PAGES.indexOf(h)>-1 ? h : 'home'; }
+  function render(){
+    var c=current(), pages=root.getAttribute('data-mode')==='pages';
+    document.querySelectorAll('[data-page]').forEach(function(el){ el.classList.toggle('on', !pages || el.getAttribute('data-page')===c); });
+    document.querySelectorAll('[data-link]').forEach(function(a){ a.classList.toggle('on', pages && a.getAttribute('data-link')===c); });
+    if(pages) window.scrollTo(0,0);
+  }
+  function setMode(m){
+    try{ sessionStorage.setItem('mode', m); }catch(e){}
+    root.setAttribute('data-mode', m); root.classList.remove('choosing');
+    if(m==='pages' && !location.hash) location.hash='home';
+    render();
+  }
+  document.querySelectorAll('[data-choose]').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-choose')); }); });
+  document.getElementById('switch').addEventListener('click', function(){ setMode(root.getAttribute('data-mode')==='pages' ? 'full' : 'pages'); });
+  window.addEventListener('hashchange', render);
+  render();
+
+  /* certificate viewer */
+  var modal=document.getElementById('modal'), mv=document.getElementById('mv'), mt=document.getElementById('mt'), mo=document.getElementById('mopen'), last=null;
+  function show(file,title){
+    mv.innerHTML='';
+    if(/\.pdf$/i.test(file)){ var f=document.createElement('iframe'); f.src=file; f.title=title; mv.appendChild(f); }
+    else { var i=document.createElement('img'); i.src=file; i.alt=title+' certificate'; i.onerror=function(){ miss(title); }; mv.appendChild(i); }
+  }
+  function miss(title){ mv.innerHTML=''; var d=document.createElement('div'); d.className='miss'; d.textContent='The file for “'+title+'” has not been uploaded yet.'; mv.appendChild(d); }
+  function open(key,title){
+    var file=CERTS[key]; last=document.activeElement;
+    mt.textContent=title; mo.href=file; modal.hidden=false; document.body.style.overflow='hidden';
+    mv.innerHTML='';
+    if(window.fetch){ fetch(file,{method:'HEAD'}).then(function(r){ r.ok ? show(file,title) : miss(title); }).catch(function(){ show(file,title); }); }
+    else show(file,title);
+    document.getElementById('mclose').focus();
+  }
+  function close(){ modal.hidden=true; mv.innerHTML=''; document.body.style.overflow=''; if(last) last.focus(); }
+  document.querySelectorAll('[data-cert]').forEach(function(b){ b.addEventListener('click', function(){ open(b.getAttribute('data-cert'), b.getAttribute('data-title')); }); });
+  document.getElementById('mclose').addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if(e.target===modal) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !modal.hidden) close(); });
+})();
+</script>
 </body>
 </html>
